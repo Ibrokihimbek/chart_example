@@ -126,4 +126,5 @@ class _BinaryLinerChartState extends State<BinaryLinerChart> {
       ),
     );
   }
+
 }
