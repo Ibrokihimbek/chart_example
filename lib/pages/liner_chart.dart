@@ -1,4 +1,5 @@
 import "package:chart_example/data/chart_data.dart";
+import "package:chart_example/functions/short_number.dart";
 import "package:flutter/material.dart";
 import "package:syncfusion_flutter_charts/charts.dart";
 
@@ -12,34 +13,30 @@ class SecondLinerChart extends StatefulWidget {
 class _SecondLinerChartState extends State<SecondLinerChart> {
   late List<ChartData> data;
   late ZoomPanBehavior _zoomPanBehavior;
-  double maxY = 10;
+  double maxY = 52591000000;
   bool _isInitialized = false;
 
   @override
   void initState() {
     data = [
-      ChartData(x: "CHN", y: 0.5),
-      ChartData(x: "GER", y: 1),
-      ChartData(x: "RUS", y: 2),
-      ChartData(x: "BRZ", y: 3),
-      ChartData(x: "IND", y: 4),
-      ChartData(x: "USA", y: 5),
-      ChartData(x: "UK", y: 6),
-      ChartData(x: "FRA", y: 7),
-      ChartData(x: "AUS", y: 8),
-      ChartData(x: "CAN", y: 9),
-      ChartData(x: "ESP", y: 10),
-      ChartData(x: "ITA", y: 1.5),
-      ChartData(x: "JPN", y: 2.6),
-      ChartData(x: "KOR", y: 3.7),
-      ChartData(x: "MEX", y: 4.8),
-      ChartData(x: "TUR", y: 5.9),
-      ChartData(x: "SAU", y: 6.2),
-      ChartData(x: "ARG", y: 7.3),
-      ChartData(x: "NLD", y: 8.4),
-      ChartData(x: "CHE", y: 9.5),
-      ChartData(x: "ZAF", y: 1.6),
-      ChartData(x: "SWE", y: 2.7),
+      ChartData(x: "19.09", y: 5259100000),
+      ChartData(x: "20.09", y: 5100000000),
+      ChartData(x: "21.09", y: 49500000000),
+      ChartData(x: "22.09", y: 48000000000),
+      ChartData(x: "23.09", y: 46500000000),
+      ChartData(x: "24.09", y: 45000000000),
+      ChartData(x: "25.09", y: 43500000000),
+      ChartData(x: "26.09", y: 42000000000),
+      ChartData(x: "27.09", y: 40500000000),
+      ChartData(x: "28.09", y: 39000000000),
+      ChartData(x: "29.09", y: 37500000000),
+      ChartData(x: "30.09", y: 36000000000),
+      ChartData(x: "01.10", y: 34500000000),
+      ChartData(x: "02.10", y: 33000000000),
+      ChartData(x: "03.10", y: 31500000000),
+      ChartData(x: "04.10", y: 30000000000),
+      ChartData(x: "05.10", y: 28500000000),
+      ChartData(x: "06.10", y: 27000000000),
     ];
 
     _zoomPanBehavior = ZoomPanBehavior(
@@ -56,7 +53,7 @@ class _SecondLinerChartState extends State<SecondLinerChart> {
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final screenWidth = MediaQuery.of(context).size.width;
-        const itemWidth = 50.0;
+        const itemWidth = 70.0;
         final totalDataWidth = data.length * itemWidth;
         final initialZoomFactor = screenWidth / totalDataWidth;
         if (initialZoomFactor < 1) {
@@ -88,6 +85,10 @@ class _SecondLinerChartState extends State<SecondLinerChart> {
             interval: maxY / 5,
             axisLine: const AxisLine(width: 0),
             majorTickLines: const MajorTickLines(size: 8, color: Colors.transparent),
+            axisLabelFormatter: (AxisLabelRenderDetails details) => ChartAxisLabel(
+              '${shortenNumber<String>(int.tryParse(details.text) ?? 0)} ',
+              details.textStyle,
+            ),
           ),
           tooltipBehavior: TooltipBehavior(enable: true),
           series: <CartesianSeries<ChartData, String>>[
@@ -99,7 +100,10 @@ class _SecondLinerChartState extends State<SecondLinerChart> {
               xValueMapper: (ChartData data, _) => data.x,
               yValueMapper: (ChartData data, _) => data.y,
               gradient: LinearGradient(
-                colors: [const Color(0xff00AF66).withValues(alpha: 0.2), const Color(0xff00AF66).withValues(alpha: 0)],
+                colors: [
+                  const Color(0xff00AF66).withValues(alpha: 0.2),
+                  const Color(0xff00AF66).withValues(alpha: 0),
+                ],
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
               ),

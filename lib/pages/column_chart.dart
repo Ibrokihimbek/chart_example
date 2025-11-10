@@ -1,4 +1,5 @@
 import "package:chart_example/data/chart_data.dart";
+import "package:chart_example/functions/short_number.dart";
 import "package:flutter/material.dart";
 import "package:syncfusion_flutter_charts/charts.dart";
 
@@ -59,7 +60,7 @@ class _ColumnChartState extends State<ColumnChart> {
 
       WidgetsBinding.instance.addPostFrameCallback((_) {
         final screenWidth = MediaQuery.of(context).size.width;
-        const itemWidth = 50.0;
+        const itemWidth = 110.0;
         final totalDataWidth = data.length * itemWidth;
         final initialZoomFactor = screenWidth / totalDataWidth;
         if (initialZoomFactor < 1) {
@@ -76,7 +77,7 @@ class _ColumnChartState extends State<ColumnChart> {
     return Scaffold(
       appBar: AppBar(title: const Text("Column Chart")),
       body: SizedBox(
-        height: 200,
+        height: 230,
         child: SfCartesianChart(
           zoomPanBehavior: _zoomPanBehavior,
           plotAreaBorderWidth: 0,
@@ -91,6 +92,7 @@ class _ColumnChartState extends State<ColumnChart> {
             interval: maxY / 5,
             axisLine: const AxisLine(width: 0),
             majorTickLines: const MajorTickLines(size: 8, color: Colors.transparent),
+            plotOffsetEnd: 30,
           ),
           tooltipBehavior: _tooltip,
           series: <CartesianSeries<ChartData, String>>[
@@ -100,6 +102,14 @@ class _ColumnChartState extends State<ColumnChart> {
               xValueMapper: (ChartData data, _) => data.x,
               yValueMapper: (ChartData data, _) => data.y,
               color: const Color(0xff00AF66),
+              dataLabelSettings: DataLabelSettings(
+                isVisible: true,
+                builder: (data, point, series, pointIndex, seriesIndex) => Text(
+                  // ignore: avoid_dynamic_calls
+                  shortenNumber<String>(data.y, roundDecimals: true),
+                  style: const TextStyle(fontSize: 12, color: Colors.black),
+                ),
+              ),
             ),
           ],
         ),
